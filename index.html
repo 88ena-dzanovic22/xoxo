@@ -1,0 +1,322 @@
+ <!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Munich Girlies | Ultimate Guide</title>
+
+    <style>
+
+        :root {
+
+            --gold: #D4AF37;
+
+            --pink: #FFF0F5;
+
+            --dark: #2d2d2d;
+
+            --white: #ffffff;
+
+        }
+
+
+        body, html {
+
+            margin: 0; padding: 0;
+
+            font-family: 'Inter', -apple-system, sans-serif;
+
+            background: #fafafa;
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        .hero {
+
+            height: 50vh;
+
+            background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)), 
+
+                        url('https://images.unsplash.com/photo-1595074475099-077583726759?auto=format&fit=crop&w=1920&q=80');
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+        }
+
+
+        h1 {
+
+            font-size: 3rem; font-weight: 200; color: var(--gold);
+
+            letter-spacing: 10px; text-transform: uppercase; margin-bottom: 30px;
+
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+        }
+
+
+        .season-container { display: flex; gap: 15px; z-index: 10; flex-wrap: wrap; justify-content: center; }
+
+
+        .season-btn {
+
+            width: 60px; height: 60px; border-radius: 50%; background: white;
+
+            display: flex; align-items: center; justify-content: center;
+
+            font-size: 1.6rem; cursor: pointer;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+            transition: 0.3s; border: 2px solid transparent;
+
+        }
+
+
+        .season-btn:hover { transform: translateY(-5px); border-color: var(--gold); }
+
+        .season-btn.active { background: var(--pink); border-color: var(--gold); }
+
+
+        #feed {
+
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 30px; padding: 50px 20px; max-width: 1200px; margin: 0 auto;
+
+        }
+
+
+        .card {
+
+            background: white; border-radius: 25px; overflow: hidden;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s;
+
+            display: flex; flex-direction: column;
+
+        }
+
+
+        .card:hover { transform: scale(1.02); }
+
+
+        .card-img {
+
+            height: 220px; width: 100%;
+
+            background-size: cover; background-position: center;
+
+        }
+
+
+        .card-content { padding: 25px; text-align: left; flex-grow: 1; }
+
+
+        .tag-row { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+
+
+        .tag {
+
+            font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px;
+
+            background: var(--pink); padding: 5px 12px; border-radius: 20px; color: var(--dark);
+
+            font-weight: 600;
+
+        }
+
+
+        .card h3 { margin: 0 0 8px 0; font-weight: 500; color: var(--gold); font-size: 1.4rem; }
+
+        .location { font-size: 0.85rem; color: #999; margin-bottom: 15px; display: flex; align-items: center; }
+
+        .quote { font-style: italic; color: #444; border-left: 3px solid var(--pink); padding-left: 12px; line-height: 1.6; font-size: 0.95rem; }
+
+
+        footer { padding: 60px; color: #bbb; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="hero">
+
+        <h1>Munich Girlies</h1>
+
+        <div class="season-container">
+
+            <div class="season-btn" onclick="load('spring', this)">🌸</div>
+
+            <div class="season-btn" onclick="load('summer', this)">☀️</div>
+
+            <div class="season-btn" onclick="load('autumn', this)">🍂</div>
+
+            <div class="season-btn" onclick="load('winter', this)">❄️</div>
+
+        </div>
+
+        <p id="status-text" style="margin-top: 25px; color: #666; letter-spacing: 2px; font-weight: 300;">DISCOVER YOUR CITY</p>
+
+    </div>
+
+
+    <div id="feed"></div>
+
+
+    <footer>&copy; 2026 MUNICH GIRLIES • MADE WITH LOVE</footer>
+
+
+    <script>
+
+        const spots = {
+
+            spring: [
+
+                { name: 'Westpark Rosengarten', loc: 'Westpark', quote: 'Über 500 Rosensorten – der perfekte Spot für dein nächstes Profilbild.', tags: ['🌸 Nature', '📸 Aesthetic'], img: 'https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Café Luitpold', loc: 'Brienner Str.', quote: 'Klassisch, schick und die beste Auswahl an Pralinen.', tags: ['👗 Chic', '☕ Coffee'], img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Hofgarten', loc: 'Odeonsplatz', quote: 'Tanzen unter dem Pavillon oder einfach nur die Sonne genießen.', tags: ['🏰 Royal', '🚶‍♀️ Walk'], img: 'https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Frühlingsfest', loc: 'Theresienwiese', quote: 'Die "kleine Wiesn". Weniger Stress, mehr Spaß im Dirndl!', tags: ['🥨 Event', '🎡 Fun'], img: 'https://images.unsplash.com/photo-1513623935135-c896b59073c1?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Lost Weekend', loc: 'Schellingstraße', quote: 'Vegane Buchhandlung & Café. Hier treffen sich die coolsten Girlies.', tags: ['🌱 Vegan', '📚 Vibe'], img: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Viktualienmarkt', loc: 'Altstadt', quote: 'Frische Säfte holen und durch die Standl treiben lassen.', tags: ['🍎 Food', '💐 Flowers'], img: 'https://images.unsplash.com/photo-1488459711635-0c83d89b1f06?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Königsplatz', loc: 'Maxvorstadt', quote: 'Abends auf den Stufen sitzen und das "Athen an der Isar" Feeling spüren.', tags: ['🏛️ History', '🌅 Sunset'], img: 'https://images.unsplash.com/photo-1534430480872-3498386e7a56?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Botanischer Garten', loc: 'Nymphenburg', quote: 'In den Gewächshäusern ist es das ganze Jahr über wie im Dschungel.', tags: ['🌿 Jungle', '🦋 Dreamy'], img: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e835?auto=format&fit=crop&w=600&q=80' }
+
+            ],
+
+            summer: [
+
+                { name: 'Eisbachwelle', loc: 'Englischer Garten', quote: 'Surfer beobachten und dabei ein Eis essen. Legendär.', tags: ['🏄‍♂️ Cool', '☀️ Hot'], img: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Maria Einsiedel', loc: 'Isarauen', quote: 'Schwimmen im Isarkanal – Natur pur mitten in der Stadt.', tags: ['👙 Swim', '🌳 Green'], img: 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Starnberger See', loc: 'Starnberg/Possenhofen', quote: 'Mit dem SUP aufs Wasser und den Sonnenuntergang genießen.', tags: ['🌊 Lake', '🍹 Holiday'], img: 'https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Kulturstrand', loc: 'Isar', quote: 'Füße im Sand, Drink in der Hand. Sommernächte pur.', tags: ['🍸 Cocktails', '🏖️ Sand'], img: 'https://images.unsplash.com/photo-1533777857419-377a723f7999?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Flaucher Isar', loc: 'Sendling', quote: 'Der Treffpunkt für alle zum Grillen und Abkühlen.', tags: ['🔥 BBQ', '👯‍♀️ Group'], img: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Dachgarten', loc: 'Stachus', quote: 'Urbaner Garten über den Dächern mit bestem Blick.', tags: ['🌆 Rooftop', '🍷 Wine'], img: 'https://images.unsplash.com/photo-1533418264835-98fe1e494fd1?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Löwenbräukeller', loc: 'Stiglmaierplatz', quote: 'Ein klassischer Biergartenbesuch gehört einfach dazu.', tags: ['🥨 Beer', '🌳 Shadows'], img: 'https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Freibad Schyrenbad', loc: 'Giesing', quote: 'Das älteste Bad Münchens. Sehen und gesehen werden.', tags: ['🏊‍♀️ Pool', '☀️ Vibes'], img: 'https://images.unsplash.com/photo-1461567516960-75d0450ad35c?auto=format&fit=crop&w=600&q=80' }
+
+            ],
+
+            autumn: [
+
+                { name: 'Monopteros', loc: 'Englischer Garten', quote: 'Der goldene Herbst über München. Atemberaubend.', tags: ['🍁 View', '📸 Golden'], img: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Café Gans am Wasser', loc: 'Westpark', quote: 'Kuscheln am Lagerfeuer mit heißem Punsch.', tags: ['🔥 Fire', '🧸 Cozy'], img: 'https://images.unsplash.com/photo-1543258103-a62bdc069871?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Pinakothek der Moderne', loc: 'Maxvorstadt', quote: 'Perfekt für regnerische Sonntage für nur 1€ Eintritt.', tags: ['🎨 Art', '☔ Indoor'], img: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Therme Erding', loc: 'Erding (S-Bahn)', quote: 'Einen Tag lang Wellness und Rutschenspaß.', tags: ['🛀 Spa', '🧖‍♀️ Relax'], img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Schloss Nymphenburg', loc: 'Nymphenburg', quote: 'Lange Spaziergänge entlang des Kanals.', tags: ['🏰 Castle', '🍂 Leaves'], img: 'https://images.unsplash.com/photo-1508197149814-0cc02e8b7f74?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Isarvorstadt Bars', loc: 'Glockenbach', quote: 'Gemütliche Abende in kleinen, schummrigen Bars.', tags: ['🍸 Nightlife', '🎷 Jazz'], img: 'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Fraunhofer Theater', loc: 'Isarvorstadt', quote: 'Kleine Bühne, große Kunst und sehr viel Charme.', tags: ['🎭 Stage', '🍷 Wine'], img: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Wildpark Poing', loc: 'S-Bahn Poing', quote: 'Rehe füttern und die Herbstsonne genießen.', tags: ['🦌 Animals', '🌲 Forest'], img: 'https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&fit=crop&w=600&q=80' }
+
+            ],
+
+            winter: [
+
+                { name: 'Ohana Schwabing', loc: 'Leopoldstraße', quote: 'Tropen-Feeling, auch wenn es draußen schneit.', tags: ['🥗 Healthy', '✨ Glam'], img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Eiszauber am Stachus', loc: 'Zentrum', quote: 'Schlittschuh laufen unter freiem Himmel.', tags: ['⛸️ Ice', '❄️ Magic'], img: 'https://images.unsplash.com/photo-1517177646641-83fe182e4093?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Tollwood', loc: 'Theresienwiese', quote: 'Alternatives Winterfestival mit Kunst & Bio-Food.', tags: ['🎡 Festival', '🌮 Tasty'], img: 'https://images.unsplash.com/photo-1514222139-b576bb5ce02d?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'MackBear Coffee', loc: 'Schwabing', quote: 'Bester Kaffee, um sich nach dem Bummeln aufzuwärmen.', tags: ['🧸 Cozy', '☕ Caffeine'], img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'MonaMi', loc: 'Schwabing', quote: 'Der Place-to-be für schicke Dinner-Dates.', tags: ['🍸 Drinks', '👗 Dressup'], img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Residenz Weihnacht', loc: 'Odeonsplatz', quote: 'Einer der stimmungsvollsten Märkte in den Innenhöfen.', tags: ['🎄 Xmas', '👑 Royal'], img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Dantebad', loc: 'Gern', quote: 'Im Winter draußen baden – das Wasser ist herrlich warm.', tags: ['🏊‍♀️ Swim', '☁️ Steam'], img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80' },
+
+                { name: 'Frauenkirche', loc: 'Zentrum', quote: 'Abends den Turm besteigen und das Lichtermeer sehen.', tags: ['⛪ View', '🕯️ Peace'], img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80' }
+
+            ]
+
+        };
+
+
+        function load(season, btn) {
+
+            document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+
+            btn.classList.add('active');
+
+            
+
+            const feed = document.getElementById('feed');
+
+            const status = document.getElementById('status-text');
+
+            status.innerText = "MUNICH " + season.toUpperCase() + " GUIDE";
+
+            feed.innerHTML = '';
+
+
+            spots[season].forEach(spot => {
+
+                feed.innerHTML += `
+
+                    <div class="card">
+
+                        <div class="card-img" style="background-image: url('${spot.img}')"></div>
+
+                        <div class="card-content">
+
+                            <div class="tag-row">${spot.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+
+                            <h3>${spot.name}</h3>
+
+                            <div class="location">📍 ${spot.loc}</div>
+
+                            <p class="quote">"${spot.quote}"</p>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+            window.scrollTo(0, 350);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
